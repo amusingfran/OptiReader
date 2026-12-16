@@ -307,7 +307,7 @@ final class TabStripView: NSView {
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(clipMoved), name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
         host.addSubview(insertion)
         host.onDoubleClick = { [weak self] in self?.onNew?() }
-        [backdrop, bottomLine, scroll, plus].forEach(addSubview)
+        [backdrop, bottomLine, scroll, status, plus].forEach(addSubview)
         registerForDraggedTypes([.readerTab])
         setAccessibilityRole(.tabGroup); setAccessibilityLabel(L("menu.tabs"))
     }
@@ -317,8 +317,15 @@ final class TabStripView: NSView {
         NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
 
-    /// El estado (página o búsqueda) ya sale como subtítulo de la ventana; se conserva la propiedad por compatibilidad.
-    var statusText: String = ""
+    /// Estado de la búsqueda («3 de 27», «Sin coincidencias»), a la derecha de las pestañas. Vacío: no ocupa sitio.
+    var statusText: String = "" {
+        didSet { if statusText != oldValue { status.stringValue = statusText; needsLayout = true } }
+    }
+    private let status: NSTextField = {
+        let l = NSTextField(labelWithString: "")
+        l.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium); l.textColor = .secondaryLabelColor; l.alignment = .right
+        return l
+    }()
 
     /// Cada vista sigue a su pestaña al reordenar y conserva su estado de interacción.
     func setItems(_ new: [TabItemInfo]) {
@@ -364,9 +371,13 @@ final class TabStripView: NSView {
         backdrop.frame = bounds
         bottomLine.frame = NSRect(x: 0, y: 0, width: bounds.width, height: 1)
         plus.frame = NSRect(x: bounds.width - Self.edge - 26, y: ((h - 26) / 2).rounded(), width: 26, height: 26)
+        var size = status.intrinsicContentSize; size.width = size.width.rounded(.up) + 4      // la celda recorta la última letra si va justa
+        status.isHidden = statusText.isEmpty
+        status.frame = NSRect(x: plus.frame.minX - 6 - size.width, y: ((h - size.height) / 2).rounded(), width: size.width, height: size.height)
+        let right = status.isHidden ? plus.frame.minX : status.frame.minX - 4
         let px = pinnedView != nil ? Self.pinnedWidth + Self.gap : 0
         pinnedView?.frame = NSRect(x: Self.edge, y: 4, width: Self.pinnedWidth, height: h - 8)
-        scroll.frame = NSRect(x: Self.edge + px, y: 0, width: max(0, plus.frame.minX - 4 - Self.edge - px), height: h)
+        scroll.frame = NSRect(x: Self.edge + px, y: 0, width: max(0, right - 4 - Self.edge - px), height: h)
         layoutTabs(animated: false)
         updateFades()
     }

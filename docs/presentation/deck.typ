@@ -138,7 +138,7 @@
   #v(10pt)
   #let num(n, b) = [#text(font: "New Computer Modern", size: 46pt, weight: "bold", fill: coral, n) #v(-22pt) #text(size: 18pt, b)]
   #grid(columns: (1fr,) * 3, column-gutter: 30pt, 
-    num(t("3.5 MB", "3,5 MB"), t([to download], [de descarga])),
+    num(t("3.6 MB", "3,6 MB"), t([to download], [de descarga])),
     num("≤ 147 MB", t([of memory with a 1,363-page textbook], [de memoria con un libro de 1363~páginas])),
     num("0 %", t([CPU while you read without touching anything], [de CPU mientras lees sin tocar nada])))
   #v(36pt)

@@ -3,7 +3,6 @@
 *.app
 *.dmg
 .DS_Store
-Resources/Tutorial.pdf
 build
 build.nosync/
 __pycache__/

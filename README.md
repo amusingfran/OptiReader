@@ -71,7 +71,7 @@ The **Library** shows your recent books or a whole folder, with your progress. I
 
 You need **macOS 26 or later** on a Mac with **Apple silicon** (M1 or newer).
 
-1. Download `OptiReader-1.0.0.dmg` from the [latest release](https://github.com/amusingfran/OptiReader/releases/latest) and open it.
+1. Download `OptiReader-1.0.1.dmg` from the [latest release](https://github.com/amusingfran/OptiReader/releases/latest) and open it.
 2. Drag **OptiReader** onto the **Applications** folder.
 3. Open it. macOS will say it cannot verify the app. Click **Done**.
 4. Go to **System Settings ▸ Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
@@ -81,7 +81,7 @@ Steps 3 and 4 are there because the app is not notarized by Apple, which needs a
 To check your download, compare the result with the `.sha256` file in the release:
 
 ```bash
-shasum -a 256 ~/Downloads/OptiReader-1.0.0.dmg
+shasum -a 256 ~/Downloads/OptiReader-1.0.1.dmg
 ```
 
 To make it your default reader, select a PDF in the Finder, press ⌘I, choose OptiReader under **Open with** and click **Change All…**.
@@ -106,7 +106,7 @@ To make it your default reader, select a PDF in the Finder, press ⌘I, choose O
 | **G** | Reading guide | ⇧⌘H | Highlight |
 | ⌘F | Search | ⇧⌘E | Export with annotations |
 
-The full guide is inside the app, in **Help ▸ OptiReader Help**, and in [docs/help/en](docs/help/en/index.md). The interface follows your Mac's language, in English or Spanish.
+The first time you open the app, it shows a 21-page tutorial; it stays in **Help ▸ OptiReader Tutorial**. The full guide is in **Help ▸ OptiReader Help** and in [docs/help/en](docs/help/en/index.md). The interface follows your Mac's language, in English or Spanish.
 
 ## Light by design
 
@@ -114,7 +114,7 @@ Swift, AppKit and PDFKit, with no third-party libraries. Measured by the author 
 
 | | |
 | --- | --- |
-| Download | 3.5 MB |
+| Download | 3.6 MB |
 | Memory with a 1,363-page textbook open | 117–147 MB |
 | Memory with two PDFs in a split view | 212 MB |
 | CPU while you read without touching anything | 0 % |
@@ -128,7 +128,6 @@ OptiReader has no network code: no account, no analytics, no update checks. Text
 - No reference previews on scanned books, not even after recognizing their text.
 - A reference can have more than one plausible destination. That is why the preview offers candidates, and it can be wrong.
 - The first text recognition takes about a minute while macOS prepares its model. The boxes around results in scanned pages are approximate.
-- The illustrated PDF tutorial in the Help menu is in Spanish only.
 - There are no automatic updates. Watch this repository to hear about new versions.
 
 ## Contribute

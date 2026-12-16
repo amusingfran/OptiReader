@@ -44,8 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         dumpMenusIfRequested()
         NSApp.activate(ignoringOtherApps: true)
         // Primera ejecución: se abre el tutorial incluido en la app (solo esa vez; luego, menú Ayuda).
-        // Está solo en español, así que en otro idioma se empieza por la Biblioteca.
-        if Loc.language == "es", Self.tutorialURL != nil, FirstRunGate().consume() { showTutorial(nil) }
+        if Self.tutorialURL != nil, FirstRunGate().consume() { showTutorial(nil) }
         // Si la app se lanzó para abrir un archivo o un enlace, ese evento llega justo después: se espera un
         // instante (una sola vez) y la biblioteca solo aparece si no se abrió nada.
         else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
@@ -132,8 +131,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
     }
 
-    /// El tutorial es un PDF de contenido, solo en español (no se traduce): con la interfaz en otro idioma no se ofrece.
-    static var tutorialURL: URL? { Loc.language == "es" ? Bundle.main.url(forResource: "Tutorial", withExtension: "pdf") : nil }
+    /// El tutorial (PDF) en el idioma de la interfaz.
+    static var tutorialURL: URL? { Bundle.main.url(forResource: "Tutorial", withExtension: "pdf", subdirectory: "Tutorial/\(Loc.language)") }
 
     /// OptiReader → Acerca de OptiReader: panel estándar con el lema y la licencia.
     @objc func showAbout(_ sender: Any?) {

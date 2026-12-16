@@ -159,7 +159,7 @@
 "menu.quit" = "Quit %@";
 "menu.tabN" = "Tab %lld";
 "menu.tabs" = "Tabs";
-"menu.tutorial" = "%@ Tutorial (in Spanish)";
+"menu.tutorial" = "%@ Tutorial";
 "menu.view" = "View";
 "notes.addComment" = "Add Comment";
 "notes.done" = "Done";

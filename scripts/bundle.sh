@@ -4,15 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Nombre visible de la app. Debe coincidir con Loc.appName (Sources/ReaderKit/Loc.swift).
 APP_NAME=OptiReader
-VERSION=1.0.0
+VERSION=1.0.1
 BUNDLE_ID=io.github.amusingfran.optireader
 # SCRATCH cambia la carpeta de compilación (make-dmg.sh usa una neutra para no publicar rutas personales).
 SCRATCH="${SCRATCH:-.build}"
 python3 scripts/compile_strings.py
 swift build -c release --scratch-path "$SCRATCH"
 BIN="$(swift build -c release --scratch-path "$SCRATCH" --show-bin-path)"
-# El tutorial se regenera siempre desde su contenido (Sources/ReaderKit/TutorialContent.swift).
-"$BIN/tutorialgen" Resources/Tutorial.pdf
 # `build` es un enlace a `build.nosync`: si el proyecto está en iCloud, así no aparecen copias "OptiReader 2.app".
 [ -e build ] || { mkdir -p build.nosync; ln -s build.nosync build; }
 # La app se arma y se firma en una carpeta temporal: si el proyecto está en iCloud Drive, este añade metadatos a los
@@ -24,7 +22,9 @@ cp "$BIN/ReaderApp" "$APP/Contents/MacOS/$APP_NAME"
 # Ayudante de OCR: Vision vive en este proceso aparte y se cierra tras 30 s de reposo
 cp "$BIN/readerocr" "$APP/Contents/Helpers/readerocr"
 strip -S -x "$APP/Contents/MacOS/$APP_NAME" "$APP/Contents/Helpers/readerocr"
-cp Resources/Tutorial.pdf LICENSE "$RES/"
+cp LICENSE "$RES/"
+# Tutorial en PDF (en/es), generado desde Sources/ReaderKit/TutorialContent*.swift
+"$BIN/tutorialgen" "$RES/Tutorial"
 # Libro de ayuda de Apple (en/es): lo genera helpgen desde docs/help/*.md y los atajos reales de MainMenu.swift.
 "$BIN/helpgen" --out "$RES/$APP_NAME.help" --app "$APP_NAME" --id "$BUNDLE_ID.help"
 # Cadenas localizadas (en/es): Loc.bundle las busca en Contents/Resources.
@@ -54,7 +54,7 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>CFBundleIconName</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>NSHighResolutionCapable</key><true/>

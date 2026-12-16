@@ -13,22 +13,29 @@ public struct TutorialSection: Sendable {
     public let blocks: [Block]
 }
 
-/// Contenido del tutorial (en español). Los atajos deben coincidir con los del menú de la app.
-public enum TutorialContent {
-    public static let title = "OptiReader"
-    public static let subtitle = "Tutorial de uso"
-    public static let intro = """
+/// Contenido del tutorial. Los atajos y los nombres de menú deben coincidir con los de la app en cada idioma.
+/// El texto en inglés está en TutorialContentEN.swift; los dos llevan los mismos temas y los mismos atajos (TutorialTests).
+public struct TutorialContent: Sendable {
+    public let title = "OptiReader"
+    public let subtitle: String
+    public let intro: String
+    public let contentsHeading: String
+    public let tipPrefix: String
+    public let sections: [TutorialSection]
+
+    /// Idioma → contenido; los mismos idiomas que la interfaz (Loc.languages).
+    public static let all: [String: TutorialContent] = ["es": spanish, "en": english]
+
+    static let spanish = TutorialContent(subtitle: "Tutorial de uso", intro: """
     Fiat lux: que ninguna ecuación quede en la oscuridad. OptiReader es un lector de PDF nativo para macOS pensado para leer libros y artículos de física sin perder tu lugar. \
     Cuando el texto dice «Ec. (3.14)», «Fig. 2» o «Cap. 5» y el PDF no tiene hipervínculos, normalmente tienes que buscar \
     la referencia y luego encontrar el camino de vuelta. OptiReader te deja ver el destino sin moverte, saltar y volver con una tecla, \
     y dejar «dedos» como separadores. Todo ocurre en tu Mac: no usa red ni dependencias externas.
-    """
-
-    public static let sections: [TutorialSection] = [
+    """, contentsHeading: "Contenido", tipPrefix: "Consejo: ", sections: [
         TutorialSection(title: "Abrir y moverte", blocks: [
             .p("Abre un PDF con ⌘O o con «Abrir con → OptiReader» desde el Finder. Las páginas se cargan bajo demanda, así que los libros grandes abren rápido y gastan poca memoria."),
             .h2("Zoom y navegación"),
-            .key("⌘+  /  ⌘−", "Acercar y alejar. También los botones de la barra de herramientas."),
+            .key("⌘+  /  ⌘−", "Acercar y alejar. También en la píldora de abajo a la derecha."),
             .key("⌘0", "Tamaño real."),
             .key("⌥⌘9", "Ajustar al ancho de la ventana."),
             .key("⌘L", "Ir a una página concreta."),
@@ -73,7 +80,7 @@ public enum TutorialContent {
             .bullet("En un PDF escaneado sin capa de texto no hay recortes al pasar el cursor: el reconocimiento de texto (OCR, opcional) no cubre las referencias, porque habría que reconocer el libro entero."),
         ]),
         TutorialSection(title: "Buscar", blocks: [
-            .p("La búsqueda de la barra es un botón con una lupa que se despliega en un campo al pulsarlo. ⌘F lo abre y pone el cursor en él; escribe. La búsqueda empieza sola a partir de dos letras y no congela la ventana, ni siquiera en libros grandes."),
+            .p("El campo de búsqueda está en la barra de herramientas; en una ventana estrecha se pliega en una lupa. ⌘F pone el cursor en él; escribe. La búsqueda empieza sola a partir de dos letras y no congela la ventana, ni siquiera en libros grandes."),
             .bullet("Todas las coincidencias se resaltan en amarillo y la actual en naranja."),
             .bullet("El contador («3 de 27») aparece a la derecha de la barra de pestañas."),
             .bullet("Empieza por el primer resultado desde la página donde estás leyendo."),
@@ -83,11 +90,12 @@ public enum TutorialContent {
             .tip("Toda la búsqueda cuenta como un solo salto: Retroceso te lleva al punto donde empezaste a buscar."),
         ]),
         TutorialSection(title: "Barra lateral", blocks: [
-            .p("A la izquierda tienes dos pestañas: Miniaturas e Índice de temas (si el PDF lo trae)."),
+            .p("A la izquierda puedes ver las Miniaturas, el Índice de temas (si el PDF lo trae) o la lista de Anotaciones."),
             .key("⌥⌘S", "Mostrar u ocultar la barra lateral."),
             .key("⌥⌘1", "Miniaturas."),
             .key("⌥⌘2", "Índice de temas."),
-            .p("OptiReader recuerda la pestaña y el ancho. Hacer clic en una miniatura o en un tema registra un salto en el historial."),
+            .key("⌥⌘3", "Anotaciones."),
+            .p("OptiReader recuerda tu elección y el ancho. Hacer clic en una miniatura o en un tema registra un salto en el historial."),
         ]),
         TutorialSection(title: "Anotaciones", blocks: [
             .p("Resalta, subraya, tacha y escribe notas. Las anotaciones se guardan en un archivo aparte, así que tu PDF original nunca se modifica."),
@@ -110,7 +118,7 @@ public enum TutorialContent {
         ]),
         TutorialSection(title: "Páginas oscuras y sepia", blocks: [
             .p("Para leer de noche, ⇧⌘D invierte la luminosidad del PDF conservando los tonos: el texto queda claro sobre fondo oscuro y un resaltado amarillo sigue siendo amarillo. Para leer de día con menos brillo hay un tono sepia, un papel cálido que no cambia el color de las figuras."),
-            .bullet("Menú Visualización → Tono de página: Normal, Sepia u Oscuro. ⇧⌘D y el botón de la barra de herramientas alternan el tono oscuro."),
+            .bullet("Menú Visualización → Tono de página: Normal, Sepia u Oscuro. También en «Aa», en la barra de herramientas. ⇧⌘D alterna el tono oscuro."),
             .bullet("Afecta a todas las ventanas, a las miniaturas y a los recortes de las referencias."),
             .bullet("Se recuerda la próxima vez que abras OptiReader."),
             .tip("Las imágenes y figuras también se invierten en modo oscuro. Si una figura se ve rara, usa Sepia o vuelve a Normal un momento."),
@@ -162,7 +170,7 @@ public enum TutorialContent {
             .key("⌃Tab  /  ⌃⇧Tab", "Pestaña siguiente / anterior."),
             .key("⌘1 … ⌘9", "Seleccionar un documento por número. ⌘9 va al último."),
             .key("⇧⌘W", "Cerrar la ventana entera."),
-            .p("Cada pestaña conserva su posición, zoom, historial de saltos, marcas y modo lector. Al cambiar de pestaña no se vuelve a cargar el documento. Las pestañas de fondo siguen abiertas pero sueltan lo que pesa (el visor, las miniaturas y las cachés), así que tener varias abiertas gasta poca memoria. Arrastra una pestaña hacia un borde de otra. La línea vertical señala dónde quedará al soltarla."),
+            .p("Cada pestaña conserva su posición, zoom, historial de saltos, marcas y modo lector. Al cambiar de pestaña no se vuelve a cargar el documento. Las pestañas de fondo siguen abiertas pero sueltan lo que pesa (el visor, las miniaturas y las cachés), así que tener varias abiertas gasta poca memoria. Arrastra una pestaña hacia un borde de otra para reordenarlas. La línea vertical señala dónde quedará al soltarla."),
             .tip("⌘N sigue abriendo otra ventana con el mismo PDF. Las pestañas no se recuerdan al cerrar la ventana."),
         ]),
         TutorialSection(title: "Vista dividida", blocks: [
@@ -170,10 +178,10 @@ public enum TutorialContent {
             .h2("Cómo dividir"),
             .bullet("Para leer dos documentos juntos, arrastra una pestaña sobre el centro de la otra y suéltala cuando aparezca el icono de dos paneles."),
             .bullet("Arrastra una pestaña sobre la mitad izquierda o derecha del contenido: una zona translúcida te muestra dónde quedará. Esa pestaña se ve en ese lado y el otro lado muestra la que estabas leyendo."),
-            .bullet("Clic derecho sobre una pestaña: «Abrir a la izquierda», «Abrir a la derecha», «Duplicar en el otro lado» (el mismo PDF en un visor nuevo, en la misma posición), «Cerrar pestaña» y «Cerrar otras»."),
+            .bullet("Clic derecho sobre una pestaña: «Abrir a la izquierda», «Abrir a la derecha», «Duplicar en el otro lado» (el mismo PDF en un visor nuevo, en la misma posición), «Cerrar pestaña» y «Cerrar otras pestañas»."),
             .bullet("En la barra, un icono marca qué pestañas se ven y en qué lado. Pulsar una pestaña de fondo la pone en el lado activo."),
             .key("⌥⌘D", "Dividir vista: duplica la pestaña activa a la derecha; con la vista dividida, la quita."),
-            .key("⇧⌘O", "Abrir PDF en el otro lado…"),
+            .key("⇧⌘O", "Abrir PDF en el otro panel…"),
             .key("⌥⌘W", "Cerrar el panel activo: su documento queda como pestaña."),
             .key("⌥Tab", "Cambiar de panel."),
             .p("Quitar la división (⌥⌘D, o cerrar un panel) nunca cierra nada: los dos lados vuelven a ser dos pestañas. Cerrar una pestaña con la división abierta deja el otro lado solo."),
@@ -221,7 +229,7 @@ public enum TutorialContent {
             .h2("Pestañas"),
             .key("⌃Tab  /  ⌃⇧Tab", "Pestaña siguiente / anterior"), .key("⌘1 … ⌘9", "Ir a la pestaña n (⌘9: la última)"),
             .h2("Vista dividida"),
-            .key("⌥⌘D", "Dividir vista / quitar la división"), .key("⇧⌘O", "Abrir PDF en el otro lado"),
+            .key("⌥⌘D", "Dividir vista / quitar la división"), .key("⇧⌘O", "Abrir PDF en el otro panel"),
             .key("⌥⌘W", "Cerrar panel (queda como pestaña)"), .key("⌥Tab  /  Tab", "Cambiar de panel (Tab, en el visor)"),
             .h2("Teclas directas en el visor"),
             .key("Retroceso", "Atrás en el historial"), .key("Mayús + Retroceso", "Adelante"),
@@ -237,11 +245,11 @@ public enum TutorialContent {
             .p("Los ajustes (tono de página, color de cada herramienta, pestaña de la barra lateral) están en las preferencias de la app. Para empezar de cero basta con borrar la carpeta correspondiente; tus PDF nunca se tocan."),
         ]),
         TutorialSection(title: "OCR en escaneados", blocks: [
-            .p("Opcional y apagado por defecto: Visualización → «Reconocer texto en páginas escaneadas». OptiReader nunca reconoce el libro entero: solo la página que pides, una a la vez, en el propio Mac y sin red. El resultado se guarda en una caché que se puede borrar (hasta 200 MB) y nunca se escribe en el PDF."),
-            .bullet("Buscar: en un libro escaneado la búsqueda recorre las páginas desde la actual, las reconoce y marca las coincidencias a medida que salen (el aviso dice «Reconociendo pág. N…»). Cambiar la búsqueda o pulsar Esc la detiene."),
+            .p("Opcional y apagado por defecto: Visualización → «Reconocer texto en páginas escaneadas». OptiReader nunca reconoce el libro entero de golpe: solo las páginas que necesitas, una a la vez, en el propio Mac y sin red. El resultado se guarda en una caché que se puede borrar (hasta 200 MB) y nunca se escribe en el PDF."),
+            .bullet("Buscar: en un libro escaneado la búsqueda recorre las páginas desde la actual, las reconoce y marca las coincidencias a medida que salen (el aviso dice «Buscando en páginas escaneadas · 12/448»). Cambiar la búsqueda o pulsar Esc la detiene."),
             .bullet("Seleccionar: arrastra sobre una página escaneada para dibujar un rectángulo; con clic derecho elige «Copiar texto», «Citar en notas» o «Resaltar». Con una herramienta de anotación armada se comporta como siempre."),
             .bullet("Texto reajustable: la página que lees y la siguiente se reconocen y se reajustan."),
-            .tip("La primera vez tras instalar o actualizar la app, Vision prepara su modelo y la primera página puede tardar bastante; después son unas décimas de segundo por página. Las ecuaciones salen mal reconocidas: para ellas usa el recorte flotante."),
+            .tip("La primera vez tras instalar o actualizar la app, macOS prepara su modelo y la primera página puede tardar alrededor de un minuto; después son unas décimas de segundo por página. Las ecuaciones salen mal reconocidas: para ellas usa el recorte flotante."),
         ]),
         TutorialSection(title: "Problemas frecuentes", blocks: [
             .h2("El recorte no aparece al pasar el cursor"),
@@ -251,5 +259,5 @@ public enum TutorialContent {
             .h2("Volver a ver este tutorial"),
             .p("Menú Ayuda → Tutorial de OptiReader."),
         ]),
-    ]
+    ])
 }

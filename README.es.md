@@ -71,7 +71,7 @@ La **Biblioteca** muestra tus libros recientes o una carpeta entera, con tu avan
 
 Necesitas **macOS 26 o posterior** en un Mac con **Apple silicon** (M1 o más nuevo).
 
-1. Descarga `OptiReader-1.0.0.dmg` de la [última versión](https://github.com/amusingfran/OptiReader/releases/latest) y ábrelo.
+1. Descarga `OptiReader-1.0.1.dmg` de la [última versión](https://github.com/amusingfran/OptiReader/releases/latest) y ábrelo.
 2. Arrastra **OptiReader** a la carpeta **Aplicaciones** (Applications).
 3. Ábrela. macOS dirá que no puede verificar la app. Pulsa **Aceptar**.
 4. Ve a **Ajustes del Sistema ▸ Privacidad y seguridad**, baja y pulsa **Abrir igualmente**. Solo se hace una vez.
@@ -81,7 +81,7 @@ Los pasos 3 y 4 existen porque la app no está notarizada por Apple, algo que ex
 Para comprobar la descarga, compara el resultado con el archivo `.sha256` de la versión:
 
 ```bash
-shasum -a 256 ~/Downloads/OptiReader-1.0.0.dmg
+shasum -a 256 ~/Downloads/OptiReader-1.0.1.dmg
 ```
 
 Para que sea tu lector predeterminado, selecciona un PDF en el Finder, pulsa ⌘I, elige OptiReader en **Abrir con** y pulsa **Cambiar todo…**.
@@ -106,7 +106,7 @@ Para que sea tu lector predeterminado, selecciona un PDF en el Finder, pulsa ⌘
 | **G** | Guía de lectura | ⇧⌘H | Resaltar |
 | ⌘F | Buscar | ⇧⌘E | Exportar con anotaciones |
 
-La guía completa está dentro de la app, en el menú **Ayuda**, y en [docs/help/es](docs/help/es/index.md). Ahí mismo hay un tutorial ilustrado en PDF. La interfaz sigue el idioma de tu Mac, en español o inglés.
+La primera vez que abres la app, te muestra un tutorial de 21 páginas; queda en **Ayuda ▸ Tutorial de OptiReader**. La guía completa está en **Ayuda ▸ Ayuda de OptiReader** y en [docs/help/es](docs/help/es/index.md). La interfaz sigue el idioma de tu Mac, en español o inglés.
 
 ## Ligero por diseño
 
@@ -114,7 +114,7 @@ Swift, AppKit y PDFKit, sin bibliotecas de terceros. Medido por el autor en un s
 
 | | |
 | --- | --- |
-| Descarga | 3,5 MB |
+| Descarga | 3,6 MB |
 | Memoria con un libro de 1363 páginas abierto | 117–147 MB |
 | Memoria con dos PDF en vista dividida | 212 MB |
 | CPU mientras lees sin tocar nada | 0 % |

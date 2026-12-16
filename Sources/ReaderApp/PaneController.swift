@@ -372,10 +372,14 @@ final class PaneController: NSObject, PDFDocumentDelegate {
     /// Estado de la búsqueda de este panel y, si no hay, la página actual.
     var statusText: String {
         if let r = reflow { return L("status.reflowPage", r.currentPage + 1) }
-        let s = SearchStatus.text(query: lastQuery, searching: searching || ocrWalking, index: cursor.index, count: results.count + ocrHits.count)
+        let s = searchStatusText
         if !s.isEmpty { return s }
         if let d = view.document, let p = view.currentPage { return L("status.pageOf", d.index(for: p) + 1, d.pageCount) }
         return ""
+    }
+    /// Solo la búsqueda («3 de 27»); vacío si no hay ninguna.
+    var searchStatusText: String {
+        SearchStatus.text(query: lastQuery, searching: searching || ocrWalking, index: cursor.index, count: results.count + ocrHits.count)
     }
     func updateSubtitle() { onStatusChanged?(self) }
 

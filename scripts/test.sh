@@ -12,9 +12,9 @@ if [ -n "$bad" ]; then
 fi
 python3 scripts/compile_strings.py >/dev/null || exit 1
 for i in 1 2 3; do
-  out=$(swift test --scratch-path .build-test "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g')
+  out=$(swift test --scratch-path "${SCRATCH:-.build-test}" "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g')
   result=$?
   if ! grep -q "plugin for module 'TestingMacros' not found" <<<"$out"; then echo "$out"; exit "$result"; fi
-  if [ "$i" -lt 3 ]; then rm -rf .build-test; fi
+  if [ "$i" -lt 3 ]; then rm -rf "${SCRATCH:-.build-test}"; fi
 done
 echo "$out" | grep -v TestingMacros | tail -20; exit 1

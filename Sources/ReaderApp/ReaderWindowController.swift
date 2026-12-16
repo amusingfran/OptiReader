@@ -160,7 +160,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
         }
         p.onStatusChanged = { [weak self] p in
             guard let self, p === self.active else { return }
-            self.window?.subtitle = p.statusText; self.content.strip.statusText = p.statusText
+            self.window?.subtitle = p.statusText; self.content.strip.statusText = p.searchStatusText
         }
         p.onSearchCleared = { [weak self] p in if let self, p === self.active { self.searchItem.searchField.stringValue = "" } }
         p.view.onTab = { [weak self] in self?.tabPressed() ?? false }
@@ -259,7 +259,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate, NSTool
         sidebarVC.thumbs.tone = prefs.tone
         window?.title = a.context.url.lastPathComponent
         window?.subtitle = a.statusText
-        content.strip.statusText = a.statusText
+        content.strip.statusText = a.searchStatusText
         searchItem.searchField.stringValue = a.fieldText
         searchItem.searchField.isEnabled = true
         rightPanel?.configure(context: a.context)             // el panel derecho sigue al documento del panel activo

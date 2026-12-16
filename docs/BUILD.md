@@ -22,6 +22,8 @@ That builds the app, puts it in `/Applications` and registers it with macOS. If 
 | `scripts/test.sh` | Runs the tests |
 | `scripts/compile_strings.py` | Turns `Localizable.xcstrings` into the `.strings` files that SwiftPM bundles |
 
+If the project folder is in iCloud Drive, put the build folder somewhere else with `SCRATCH=/tmp/optireader ./scripts/test.sh` (it also works with `bundle.sh`). Otherwise iCloud tries to sync it and the build becomes very slow.
+
 ## Where things are
 
 | Folder | Contents |
@@ -31,7 +33,7 @@ That builds the app, puts it in `/Applications` and registers it with macOS. If 
 | `Sources/ReaderApp` | The app: windows, tabs, panels, Library, menus |
 | `Sources/readerocr` | Separate helper process for text recognition |
 | `Sources/helpgen`, `Sources/HelpGenKit` | Builds the Help Book from `docs/help` |
-| `Sources/tutorialgen` | Builds the PDF tutorial |
+| `Sources/tutorialgen` | Builds the PDF tutorials (English and Spanish) from `Sources/ReaderKit/TutorialContent*.swift` |
 | `Sources/refprobe` | Command-line tool that measures how many references resolve in a PDF |
 | `Tests` | Unit tests |
 

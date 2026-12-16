@@ -5,15 +5,25 @@ import PDFKit
 import ReaderPDF
 
 @Suite struct TutorialTests {
-    func tmp() -> URL { URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("tut-\(UUID().uuidString)") }
+    func document(_ lang: String) throws -> PDFDocument {
+        let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("tut-\(UUID().uuidString).pdf")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try TutorialBuilder.write(try #require(TutorialContent.all[lang]), to: url)
+        return try #require(PDFDocument(data: Data(contentsOf: url)))
+    }
+    func keys(_ c: TutorialContent) -> [(String, String)] { keys(c.sections.flatMap(\.blocks)) }
+    func keys(_ blocks: [Block]) -> [(String, String)] {
+        blocks.compactMap { if case .key(let k, let d) = $0 { (k, d) } else { nil } }
+    }
 
-    @Test func generatedTutorialHasContentAndOutline() throws {
-        let url = tmp().appendingPathExtension("pdf")
-        try TutorialBuilder.write(to: url)
-        let doc = try #require(PDFDocument(url: url))
-        #expect(doc.pageCount >= TutorialContent.sections.count + 1)
+    @Test func everyInterfaceLanguageHasATutorial() { #expect(Set(TutorialContent.all.keys) == Set(Loc.languages)) }
+
+    @Test(arguments: Loc.languages) func generatedTutorialHasContentAndOutline(lang: String) throws {
+        let content = try #require(TutorialContent.all[lang])
+        let doc = try document(lang)
+        #expect(doc.pageCount >= content.sections.count + 1)
         let outline = try #require(doc.outlineRoot)
-        #expect(outline.numberOfChildren == TutorialContent.sections.count)
+        #expect(outline.numberOfChildren == content.sections.count)
         // Cada entrada del índice apunta a una página que de verdad contiene ese título.
         for i in 0..<outline.numberOfChildren {
             let item = try #require(outline.child(at: i))
@@ -21,30 +31,33 @@ import ReaderPDF
             #expect((page.string ?? "").contains(try #require(item.label)), "\(item.label ?? "?")")
         }
         let all = (0..<doc.pageCount).compactMap { doc.page(at: $0)?.string }.joined()
-        for needle in ["Retroceso", "⇧⌘H", "capa de texto", "annotations/", "Liquid Glass", "favoritos", "No existe la marca"] { #expect(all.contains(needle), "falta \(needle)") }
-        let cover = doc.page(at: 0)?.string ?? ""
-        #expect(cover.contains("Tutorial de uso"))
+        let needles = lang == "es" ? ["Retroceso", "⇧⌘H", "capa de texto", "annotations/", "favoritos", "No existe la marca", "Consejo: "]
+                                   : ["Backspace", "⇧⌘H", "text layer", "annotations/", "favorites", "There is no mark", "Tip: "]
+        for needle in needles { #expect(all.contains(needle), "falta \(needle)") }
+        #expect((doc.page(at: 0)?.string ?? "").contains(content.subtitle))
+        // Ninguna página queda casi vacía.
+        for i in 0..<doc.pageCount { #expect((doc.page(at: i)?.string ?? "").count > 250, "página \(i + 1) casi vacía") }
     }
 
-    @Test func everyBlockFitsAPage() throws {
-        // Ningún tema queda vacío ni se corta: el número de páginas coincide con lo que cabe y nada desborda.
-        let url = tmp().appendingPathExtension("pdf")
-        try TutorialBuilder.write(to: url)
-        let doc = try #require(PDFDocument(url: url))
-        for i in 0..<doc.pageCount { #expect((doc.page(at: i)?.string ?? "").count > 40, "página \(i + 1) casi vacía") }
+    /// Los dos idiomas cuentan lo mismo: mismos temas, mismos bloques y mismos atajos, en el mismo orden.
+    @Test func bothLanguagesMatch() throws {
+        let es = try #require(TutorialContent.all["es"]), en = try #require(TutorialContent.all["en"])
+        #expect(es.sections.count == en.sections.count)
+        let words = ["Mayús": "Shift", "Retroceso": "Backspace", "Intro": "Return", "y una letra": "then a letter", "letra": "letter"]
+        func norm(_ k: String) -> String { words.sorted { $0.key.count > $1.key.count }.reduce(k) { $0.replacingOccurrences(of: $1.key, with: $1.value) } }
+        for (a, b) in zip(es.sections, en.sections) {
+            let ka = keys(a.blocks).map { norm($0.0) }, kb = keys(b.blocks).map(\.0)
+            #expect(ka == kb, "\(a.title) / \(b.title)")
+        }
     }
 
-    @Test func letterKeysDocumentedForGuideAndReflow() {
-        var keys: [String: String] = [:], text = ""
-        for sec in TutorialContent.sections { for b in sec.blocks {
-            switch b {
-            case .key(let k, let d): keys[k] = d; text += k + " " + d + " "
-            case .p(let t), .bullet(let t), .h2(let t), .tip(let t): text += t + " "
-            }
-        } }
-        #expect(keys["g"] == "Guía de lectura")
-        #expect(keys["r"] == "Texto reajustable")
-        #expect(!text.contains("tecla r, o ⇧⌘R"))
-        #expect(keys["⇧⌘L"] == nil)     // el modo limpio ya no existe
+    @Test func letterKeysDocumentedForGuideAndReflow() throws {
+        let es = Dictionary(keys(try #require(TutorialContent.all["es"])), uniquingKeysWith: { $1 })
+        #expect(es["g"] == "Guía de lectura")
+        #expect(es["r"] == "Texto reajustable")
+        let en = Dictionary(keys(try #require(TutorialContent.all["en"])), uniquingKeysWith: { $1 })
+        #expect(en["g"] == "Reading guide")
+        #expect(en["r"] == "Reflowable text")
+        #expect(es["⇧⌘L"] == nil)     // el modo limpio ya no existe
     }
 }
