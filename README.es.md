@@ -53,7 +53,7 @@ El **modo lector** recorta los márgenes, ajusta a una columna y pasa a sepia en
 
 - Resalta, subraya, tacha y añade notas. Tu PDF nunca se modifica: las anotaciones viven en la carpeta de OptiReader hasta que las exportas.
 - Cada libro tiene un resumen en Markdown, con tus resaltados, comentarios y pines debajo.
-- Exporta a **Markdown**, con enlaces que reabren el punto exacto, o a una **copia del PDF** con las anotaciones dentro.
+- Exporta a **Markdown**, con enlaces que reabren el punto exacto, o a una **copia del PDF** con las anotaciones dentro. Tú eliges la carpeta cada vez que exportas.
 
 | Pines | Captura flotante | Paleta de anotación |
 | --- | --- | --- |

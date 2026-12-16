@@ -53,7 +53,7 @@ Split the window with two places in one book, or two different PDFs. Each pane h
 
 - Highlight, underline, strike through and add notes. Your PDF is never modified: annotations live in OptiReader's own folder until you export.
 - Each book has a Markdown summary, with your highlights, comments and pins below it.
-- Export to **Markdown**, with links that reopen the exact spot, or to a **copy of the PDF** with the annotations inside.
+- Export to **Markdown**, with links that reopen the exact spot, or to a **copy of the PDF** with the annotations inside. You choose the folder each time you export.
 
 | Pins | Floating snapshot | Annotation palette |
 | --- | --- | --- |

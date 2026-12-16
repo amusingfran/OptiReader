@@ -90,7 +90,7 @@ extension TutorialContent {
             .bullet("Right-click an annotation to edit it, apply the current color or delete it."),
             .bullet("⌘Z and ⇧⌘Z undo and redo any change."),
             .h2("Share"),
-            .p("“Export with Annotations…” (⇧⌘E) creates a copy of the PDF with the annotations inside, which you can see in any other reader. OptiReader does not modify the original."),
+            .p("“Export with Annotations…” (⇧⌘E) creates a copy of the PDF with the annotations inside, which you can see in any other reader. OptiReader does not modify the original. Each time you export, you choose the name and the folder; macOS usually suggests the last one you used."),
         ]),
         TutorialSection(title: "Dark and sepia pages", blocks: [
             .p("For reading at night, ⇧⌘D inverts the lightness of the PDF but keeps the hues: the text turns light on a dark background, and a yellow highlight is still yellow. For reading by day with less glare there is a sepia tone, a warm paper that does not change the color of the figures."),
@@ -130,7 +130,7 @@ extension TutorialContent {
             .bullet("“Summary” is a free note for each book, in Markdown: you see it formatted, “Edit” opens it for writing and “Done” saves it."),
             .bullet("Below it is each annotation with its color, page and text, in page order. In scanned books you see a crop of the region, or the recognized text if you highlighted with OCR. You can write a Markdown comment under each one."),
             .bullet("Filter by color with the circles, and search the text and the comments. Click an entry to jump to its page (it is saved in the history)."),
-            .bullet("“Export .md…” creates a Markdown file with the summary, the annotations, your comments and the pins, with optireader:// links."),
+            .bullet("“Export .md…” creates a Markdown file with the summary, the annotations, your comments and the pins, with optireader:// links. It is saved in the folder you choose."),
             .bullet("With text selected, right-click → “Quote in Notes” adds the quote and its page to the summary."),
             .h2("Pins"),
             .bullet("A pin is a permanent crop of the book. Create one with “Pin” in a floating snapshot (⇧⌘K) or with the pin button in the preview of a reference (it gets a title, such as “Eq. (2.5)”)."),

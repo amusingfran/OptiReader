@@ -114,7 +114,7 @@ public struct TutorialContent: Sendable {
             .bullet("Clic derecho sobre una anotación: editar, aplicarle el color actual o eliminarla."),
             .bullet("⌘Z y ⇧⌘Z deshacen y rehacen cualquier cambio."),
             .h2("Compartir"),
-            .p("«Exportar con anotaciones…» (⇧⌘E) crea una copia del PDF con las anotaciones incrustadas, que verás en cualquier otro lector. OptiReader no modifica el original."),
+            .p("«Exportar con anotaciones…» (⇧⌘E) crea una copia del PDF con las anotaciones incrustadas, que verás en cualquier otro lector. OptiReader no modifica el original. Cada vez que exportas, eliges el nombre y la carpeta; macOS suele proponer la última que usaste."),
         ]),
         TutorialSection(title: "Páginas oscuras y sepia", blocks: [
             .p("Para leer de noche, ⇧⌘D invierte la luminosidad del PDF conservando los tonos: el texto queda claro sobre fondo oscuro y un resaltado amarillo sigue siendo amarillo. Para leer de día con menos brillo hay un tono sepia, un papel cálido que no cambia el color de las figuras."),
@@ -154,7 +154,7 @@ public struct TutorialContent: Sendable {
             .bullet("«Resumen» es una nota libre por libro, en Markdown: se ve con formato y «Editar» la abre para escribir; «Listo» la guarda."),
             .bullet("Debajo, cada anotación con su color, página y texto, en orden de página. En escaneados se muestra el recorte de la región, o el texto reconocido si resaltaste con OCR. Bajo cada una puedes escribir un comentario en Markdown."),
             .bullet("Filtra por color con los círculos y busca en el texto y en los comentarios. Un clic en una entrada salta a su página (queda en el historial)."),
-            .bullet("«Exportar .md…» crea un Markdown con el resumen, las anotaciones, tus comentarios y los pines, con enlaces optireader://."),
+            .bullet("«Exportar .md…» crea un Markdown con el resumen, las anotaciones, tus comentarios y los pines, con enlaces optireader://. Se guarda en la carpeta que elijas."),
             .bullet("Con texto seleccionado, clic derecho → «Citar en notas» añade la cita con su página al resumen."),
             .h2("Pines"),
             .bullet("Un pin es un recorte permanente del libro. Créalo con «Fijar» en un recorte flotante (⇧⌘K) o con el botón de pin en la vista previa de una referencia (queda titulado, p. ej. «Ec. (2.5)»)."),

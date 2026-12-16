@@ -26,5 +26,7 @@ Selecciona texto y elige **Citar en notas** en el menú contextual para añadirl
 
 ## Exportar
 
+No hay una carpeta fija para lo exportado: cada vez, {{app}} te pregunta el nombre y el lugar donde guardar el archivo. macOS suele proponer la última carpeta que usaste, así que revísala antes de pulsar **Guardar**.
+
 - **Anotar ▸ Exportar resumen en Markdown…** y **Exportar .md…** en la pestaña Notas escriben un archivo Markdown con tu resumen, las anotaciones agrupadas por color o en orden de página, los pines y enlaces de la forma `optireader://open?path=…&page=…`. Al abrir uno de esos enlaces, {{app}} te lleva al punto exacto.
 - **Anotar ▸ Exportar con anotaciones…** (⇧⌘E) guarda una copia del PDF con las anotaciones dentro («nombre (anotado).pdf»). El original nunca se toca.

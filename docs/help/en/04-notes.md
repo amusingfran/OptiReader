@@ -26,5 +26,7 @@ Select text and choose **Quote in Notes** from the context menu to add it, with 
 
 ## Export
 
+There is no fixed export folder: each time, {{app}} asks for the name and the place to save the file. macOS usually suggests the last folder you used, so check it before you click **Save**.
+
 - **Annotate ▸ Export Summary as Markdown…** and **Export .md…** in the Notes tab write a Markdown file with your summary, annotations grouped by color or in page order, pins and links of the form `optireader://open?path=…&page=…`. Opening such a link brings {{app}} to the exact spot.
 - **Annotate ▸ Export with Annotations…** (⇧⌘E) saves a copy of the PDF with the annotations inside ("name (annotated).pdf"). The original is never touched.
