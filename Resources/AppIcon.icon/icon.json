@@ -1,0 +1,48 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.10000,0.13000,0.22000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Bookmark",
+      "layers": [
+        {
+          "name": "Bookmark",
+          "image-name": "Bookmark.svg"
+        }
+      ]
+    },
+    {
+      "name": "Fold",
+      "layers": [
+        {
+          "name": "Fold",
+          "image-name": "Fold.svg"
+        }
+      ]
+    },
+    {
+      "name": "Page",
+      "layers": [
+        {
+          "name": "Page",
+          "image-name": "Page.svg"
+        }
+      ]
+    },
+    {
+      "name": "Leaves",
+      "layers": [
+        {
+          "name": "Leaves",
+          "image-name": "Leaves.svg"
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
