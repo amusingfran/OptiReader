@@ -9,6 +9,7 @@
 <p align="center">
 <a href="https://github.com/amusingfran/OptiReader/releases/latest"><b>⬇ Descargar para Mac</b></a> ·
 <a href="docs/presentation/OptiReader-presentacion-es.pdf">Presentación (PDF)</a> ·
+<a href="https://github.com/sponsors/amusingfran">♥ Donar</a> ·
 <a href="README.md">English</a>
 </p>
 
@@ -71,7 +72,7 @@ La **Biblioteca** muestra tus libros recientes o una carpeta entera, con tu avan
 
 Necesitas **macOS 26 o posterior** en un Mac con **Apple silicon** (M1 o más nuevo).
 
-1. Descarga `OptiReader-1.0.1.dmg` de la [última versión](https://github.com/amusingfran/OptiReader/releases/latest) y ábrelo.
+1. Descarga `OptiReader-1.0.2.dmg` de la [última versión](https://github.com/amusingfran/OptiReader/releases/latest) y ábrelo.
 2. Arrastra **OptiReader** a la carpeta **Aplicaciones** (Applications).
 3. Ábrela. macOS dirá que no puede verificar la app. Pulsa **Aceptar**.
 4. Ve a **Ajustes del Sistema ▸ Privacidad y seguridad**, baja y pulsa **Abrir igualmente**. Solo se hace una vez.
@@ -81,7 +82,7 @@ Los pasos 3 y 4 existen porque la app no está notarizada por Apple, algo que ex
 Para comprobar la descarga, compara el resultado con el archivo `.sha256` de la versión:
 
 ```bash
-shasum -a 256 ~/Downloads/OptiReader-1.0.1.dmg
+shasum -a 256 ~/Downloads/OptiReader-1.0.2.dmg
 ```
 
 Para que sea tu lector predeterminado, selecciona un PDF en el Finder, pulsa ⌘I, elige OptiReader en **Abrir con** y pulsa **Cambiar todo…**.
@@ -133,6 +134,12 @@ OptiReader no tiene código de red: ni cuentas, ni analítica, ni búsqueda de a
 ## Contribuir
 
 Los avisos de errores son bienvenidos en [Issues](https://github.com/amusingfran/OptiReader/issues), en español o inglés. Los más útiles indican un PDF que cualquiera pueda descargar y la referencia que falló. Para trabajar en el código, empieza por [docs/BUILD.md](docs/BUILD.md).
+
+## Apoya OptiReader
+
+OptiReader es gratis, con todas las funciones incluidas, y funciona igual dones o no. Si te ahorra tiempo y quieres ayudar a que crezca, puedes donar en [GitHub Sponsors](https://github.com/sponsors/amusingfran). ¡Gracias!
+
+Compartirla con un colega o avisar de un error también ayuda.
 
 ## Licencia
 

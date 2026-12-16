@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Nombre visible de la app. Debe coincidir con Loc.appName (Sources/ReaderKit/Loc.swift).
 APP_NAME=OptiReader
-VERSION=1.0.1
+VERSION=1.0.2
 BUNDLE_ID=io.github.amusingfran.optireader
 # SCRATCH cambia la carpeta de compilación (make-dmg.sh usa una neutra para no publicar rutas personales).
 SCRATCH="${SCRATCH:-.build}"
@@ -54,7 +54,7 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>CFBundleIconName</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
-<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleVersion</key><string>3</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>NSHighResolutionCapable</key><true/>

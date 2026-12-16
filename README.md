@@ -9,6 +9,7 @@
 <p align="center">
 <a href="https://github.com/amusingfran/OptiReader/releases/latest"><b>⬇ Download for Mac</b></a> ·
 <a href="docs/presentation/OptiReader-presentation-en.pdf">Presentation (PDF)</a> ·
+<a href="https://github.com/sponsors/amusingfran">♥ Donate</a> ·
 <a href="README.es.md">Español</a>
 </p>
 
@@ -71,7 +72,7 @@ The **Library** shows your recent books or a whole folder, with your progress. I
 
 You need **macOS 26 or later** on a Mac with **Apple silicon** (M1 or newer).
 
-1. Download `OptiReader-1.0.1.dmg` from the [latest release](https://github.com/amusingfran/OptiReader/releases/latest) and open it.
+1. Download `OptiReader-1.0.2.dmg` from the [latest release](https://github.com/amusingfran/OptiReader/releases/latest) and open it.
 2. Drag **OptiReader** onto the **Applications** folder.
 3. Open it. macOS will say it cannot verify the app. Click **Done**.
 4. Go to **System Settings ▸ Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
@@ -81,7 +82,7 @@ Steps 3 and 4 are there because the app is not notarized by Apple, which needs a
 To check your download, compare the result with the `.sha256` file in the release:
 
 ```bash
-shasum -a 256 ~/Downloads/OptiReader-1.0.1.dmg
+shasum -a 256 ~/Downloads/OptiReader-1.0.2.dmg
 ```
 
 To make it your default reader, select a PDF in the Finder, press ⌘I, choose OptiReader under **Open with** and click **Change All…**.
@@ -133,6 +134,12 @@ OptiReader has no network code: no account, no analytics, no update checks. Text
 ## Contribute
 
 Bug reports are welcome in [Issues](https://github.com/amusingfran/OptiReader/issues). The most useful ones name a PDF that anyone can download and the reference that failed. To work on the code, start with [docs/BUILD.md](docs/BUILD.md).
+
+## Support OptiReader
+
+OptiReader is free, with every feature included, and it will work the same whether you donate or not. If it saves you time and you want to help it grow, you can donate through [GitHub Sponsors](https://github.com/sponsors/amusingfran). Thank you!
+
+Sharing it with a colleague or reporting a bug helps too.
 
 ## License
 
